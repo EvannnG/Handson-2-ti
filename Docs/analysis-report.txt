@@ -1,0 +1,77 @@
+## *PERTANYAAN ANALISIS*
+
+Setelah menyelesaikan semua latihan, jawablah pertanyaan berikut untuk menganalisis hasil handson Anda:
+
+### *Bagian A: Sintaks dan Penamaan*
+
+1. *Analisis Error*: Dari file SyntaxChecker.java yang Anda perbaiki, sebutkan 3 error yang Anda temukan dan tunjukkan bagaimana Anda memperbaikinya dengan menampilkan kode sebelum dan sesudah perbaikan.
+2. *Naming Convention*: Dari program NamingConvention.java yang Anda buat, berikan contoh 3 nama variabel yang Anda gunakan dan jelaskan mengapa penamaan tersebut mengikuti aturan camelCase dengan baik.
+3. *Class Naming*: Bandingkan nama class pada file yang error (syntaxchecker) dengan nama class yang benar (SyntaxChecker). Apa yang terjadi saat Anda compile dengan nama class yang salah?
+
+### *Bagian B: Tipe Data dan Casting*
+
+1. *Pemilihan Tipe Data*: Dalam program SimpleCalculator yang Anda buat, bandingkan hasil perhitungan pembagian menggunakan double vs int. Berikan contoh konkret dengan angka yang Anda input dan jelaskan perbedaan hasilnya.
+2. *Data Loss Experiment*: Dari program TypeCastingExperiment yang Anda jalankan, nilai mana yang mengalami data loss paling signifikan? Tunjukkan dengan contoh output yang Anda dapatkan.
+3. *Overflow Analysis*: Saat menjalankan DataTypeLimits, coba input nilai 300 untuk tipe byte. Catat hasil yang muncul dan jelaskan mengapa hasilnya seperti itu berdasarkan eksperimen Anda.
+4. *Practical Impact*: Dari semua program yang Anda buat, di program mana konversi tipe data paling berisiko menyebabkan kesalahan? Berikan contoh spesifik dari kode Anda.
+
+### *Bagian C: Input/Output*
+
+1. *Scanner Implementation*: Dari program BiodataMahasiswa yang Anda buat, method Scanner mana saja yang Anda gunakan? Jelaskan mengapa Anda memilih method tersebut untuk setiap jenis input.
+2. *Input Validation*: Saat menjalankan program GradeCalculator, apa yang terjadi jika Anda memasukkan nilai di luar rentang 0-100? Bagaimana program Anda menangani situasi ini?
+
+
+## *JAWABAN ANALYSIS*
+
+Bagian A: Sintaks dan Penamaan
+1. Analisis Error
+  A. Sebelum: int 2number = 10;
+      Sesudah: int number2 = 10; Kesalahan: diawali angka, Tidak bisa diawali dengan angka setelah keyword Int.
+  B. Sebelum: String first name = "Budi";
+      Sesudah: String firstName = "Budi"; kesalahan: spasi, tidak bisa pake spasi, pake camelCase.
+  C. Sebelum: System.out.println("Hello World")
+      Sesudah: System.out.println("Hello World"); Kesalahan: (syntax ;) lupa memakai syntax ;.
+
+2. Naming Convention
+  A. namaLengkapMahasiswa. Alasan = mudah di pahami, mulai huruf kecil, tiap kata berikutnya kapital.
+  B. nomorIndukMahasiswa. Alasan =  mudah di pahami , sesuai camelCase.
+  C. jumlahSksYangDiambil. ALasan = mudah di pahami, tapi tetep sesuai aturan camelCase. Huruf pertama kecil, kata berikutnya huruf besar semua di awal. Nama variabel juga jelas artinya, langsung tau maksudnya.
+
+3. Class Naming
+  A. Kalau nama class kita ditulis syntaxchecker (menggunakan huruf kecil semua), sementara nama filenya SyntaxChecker.java, pas dicompile Java bakal langsung error. karena Java itu sangat sensitive soal case, jadi huruf besar dan kecil sangat berpengaruh.
+      Jadi jika nama filenya SyntaxChecker,java maka nama public classnya harus sama yaitu SyntaxChecker.
+
+Bagian B: Tipe Data dan Casting
+   A. Pemilihan Tipe Data contoh: SimpleCalculator
+      Jika kita pake double, misal: 7 / 2 = 3.5 hasilnya hasil real,sedangkan
+   B. kalau kita pake int, misal: 7 / 2 = 3 hasilnya tidak hasil real.
+      Lebih cocok keyword double daripada Int untuk SimpleCalculator.
+
+2. Data Loss Experiment
+  A. Data loss paling parah biasanya terjadi saat nilai lebih besar dari kapasitas tipe data.Misalnya long ke int, atau int ke byte. Output-nya:
+      Populasi long (asli): 274523716
+      Populasi sudah casting ke int: 274523716
+      Jelas banget datanya rusak (overflow).
+
+3. Overflow Analysis
+  A.  Kalau masukkin 300 ke byte, hasilnya akan (wrap around) angka akan jadi negatif. Karena byte cuma bisa nampung -128 s/d 127. Jadi output yang muncul : 300 jadi 44
+      Karena 300 dihitung modulo 256.
+
+4. Practical Impact
+  A. Yang paling sulit itu di program konversi uang .Karna jika salah tipe datanya, akan tidak sesuai dengan hasil nya.
+
+Bagian C: Input/Output
+1. Scanner Implementation
+  A.  saya menggunakan:
+      * method Scanner nextLine()  untuk input teks kayak nama & jurusan.
+      * method Scanner nextInt() untuk angka kayak umur, semester, tahun masuk.
+      * method Scanner nextDouble() untuk desimal kayak IPK.
+      * method Scanner nextFloat() untuk tinggi badan biar hemat memori.
+      * method Scanner nextBoolean() untuk status aktif.
+      method Scanner harus sesuai dengan tipe data biar lebih cocok dan tidak sulit saat parsing manual.
+
+2. Input Validation
+  A.  Jika dimasukan nilai di luar 0–100, program akan minta ulang input sampai sesuai. Jadi kalau ngetik 155, dia tidak lanjut, tapi akan looping:
+      Nilai UTS (0-100): 120
+      Nilai UTS (0-100): 150
+      Nilai UTS (0-100): 110
